@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CrowdWatch – Check How Busy Places Are</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">CrowdWatch</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#spots">Spots</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>See how crowded your favorite spots are.</h1>
+          <p>
+            Check crowd levels at restaurants, cafés and pubs before you step out.
+            No login. Just quick, clean info.
+          </p>
+
+          <div class="hero-controls">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search by place or area..."
+              />
+            </div>
+
+            <div class="type-filters" id="type-filters">
+              <button class="type-btn active" data-type="all">All</button>
+              <button class="type-btn" data-type="restaurant">Restaurants</button>
+              <button class="type-btn" data-type="cafe">Cafés</button>
+              <button class="type-btn" data-type="pub">Pubs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-label">Live Snapshot</span>
+            <span id="last-updated" class="hero-updated">Updated just now</span>
+          </div>
+          <div class="hero-card-body">
+            <p class="hero-summary">
+              Track how busy popular hangout spots are in one glance.
+            </p>
+            <div class="hero-stats" id="hero-stats">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Section -->
+    <section class="controls-section">
+      <div class="container controls-inner">
+        <div class="control-group">
+          <label for="area-filter">Area</label>
+          <select id="area-filter">
+            <!-- Filled by JS -->
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="crowd-filter">Crowd level</label>
+          <select id="crowd-filter">
+            <option value="any">Any</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="Busy">Busy</option>
+            <option value="Full">Full</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="crowd">Crowd (low to high)</option>
+            <option value="rating-desc">Rating (high to low)</option>
+            <option value="wait-asc">Wait time (low to high)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spots Section -->
+    <section id="spots" class="spots-section">
+      <div class="container">
+        <div class="spots-header">
+          <h2>Spots near you</h2>
+          <p id="results-count">Loading places...</p>
+        </div>
+
+        <div id="places-grid" class="places-grid">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p>No spots match your filters right now.</p>
+          <p class="muted">Try changing the crowd level, type or area.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container about-inner">
+        <div>
+          <h2>How CrowdWatch works</h2>
+          <p>
+            CrowdWatch is a simple single-page web app that helps you quickly
+            check how busy popular restaurants, cafés and pubs are.
+          </p>
+          <ul class="about-list">
+            <li>Filter by type, area and crowd level.</li>
+            <li>See wait times and ratings at a glance.</li>
+            <li>No login or sign-up – just open and check.</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>Current Version</h3>
+          <p>
+            This project uses sample static data to simulate real-time crowd
+            levels. In the future, it can be connected to live APIs or sensors
+            for actual real-time updates.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2025 CrowdWatch • Built as a web dev project</span>
+      <span class="footer-note">Made with HTML, CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data-image.js"></script>
+  <script src="app-image.js"></script>
+</body>
+</html>
